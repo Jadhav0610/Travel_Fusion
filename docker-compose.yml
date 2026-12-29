@@ -1,0 +1,51 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: travel-fusion-mongo
+    restart: unless-stopped
+    ports:
+      - "27018:27017"  # exposed (non-default host port, in case 27017 is already taken locally) so host-side seed scripts can reach it
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - travel-fusion
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: travel-fusion-backend
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    env_file:
+      - backend/.env
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+    ports:
+      - "8000:8000"
+    volumes:
+      - uploads_data:/srv/backend/uploads
+    networks:
+      - travel-fusion
+
+  frontend:
+    build:
+      context: frontend
+      dockerfile: Dockerfile
+    container_name: travel-fusion-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - travel-fusion
+
+networks:
+  travel-fusion:
+    driver: bridge
+
+volumes:
+  mongo_data:
+  uploads_data:

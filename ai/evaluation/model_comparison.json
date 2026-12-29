@@ -1,0 +1,26 @@
+{
+  "results": {
+    "efficientnet_b0": {
+      "accuracy": 0.9552238805970149,
+      "top5_accuracy": 0.9895522388059701,
+      "precision_macro": 0.9479560562026085,
+      "recall_macro": 0.9397379385553812,
+      "f1_macro": 0.942446691002272,
+      "avg_inference_ms_per_image": 2.232,
+      "model_size_mb": 15.72,
+      "best_epoch": 20
+    },
+    "mobilenet_v2": {
+      "accuracy": 0.9522388059701492,
+      "top5_accuracy": 0.9880597014925373,
+      "precision_macro": 0.951134272649959,
+      "recall_macro": 0.9405991091430855,
+      "f1_macro": 0.9437458493597786,
+      "avg_inference_ms_per_image": 2.147,
+      "model_size_mb": 8.86,
+      "best_epoch": 13
+    }
+  },
+  "champion": "efficientnet_b0",
+  "evaluated_at": "2026-08-08T18:20:38.787142+00:00"
+}

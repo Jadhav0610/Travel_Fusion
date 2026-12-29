@@ -1,0 +1,38 @@
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Env files
+.env
+backend/.env
+frontend/.env
+
+# AI artifacts (Prompt 3)
+ai/saved_models/*
+!ai/saved_models/.gitkeep
+ai/embeddings/*
+!ai/embeddings/.gitkeep
+ai/data_prep/output/
+ai/training/runs/
+ai/training/*.log
+
+# Uploaded images (prediction recognition uploads)
+backend/uploads/
+uploads/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local MongoDB data on E: (run-project/1-start-database.cmd) and cached OpenStreetMap downloads
+mongo-data/
+datasets/osm_places/raw/

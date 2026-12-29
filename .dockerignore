@@ -1,0 +1,16 @@
+datasets/
+!datasets/budget/travel_cost_reference.csv
+!datasets/hotels/hotel_bookings.csv
+ai/training/output
+ai/training/runs
+ai/data_prep/output
+frontend/node_modules
+frontend/dist
+backend/.venv
+backend/uploads
+.git
+**/__pycache__
+**/*.pyc
+.pytest_cache
+tests/
+*.log
